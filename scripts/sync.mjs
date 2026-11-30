@@ -115,6 +115,7 @@ function syncTopic({ dir, file }) {
 	const description = markdown
 		.split(/\n\s*\n/)
 		.find((paragraph) => !/^[#!*-]/.test(paragraph.trim()))
+		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
 		.replace(/\*\*|__|\*|`/g, '')
 		.trim();
 
