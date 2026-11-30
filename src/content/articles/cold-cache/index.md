@@ -9,7 +9,7 @@ labs: "https://github.com/archemist-dev/labs/tree/main/09-cold-cache"
 draft: false
 ---
 
-At a food-delivery company, the menu sat behind a Redis cache, and the slow path behind it was ignored: cache misses were rare. Then menu edits went from once a month to twice a day. After every edit, the [p95](https://jawlon.medium.com/why-the-same-request-is-fast-then-slow-and-how-to-fix-it-b515b4205731) line on the minute-level dashboard jumped. No code had changed. Only the calendar had.
+At a food-delivery company, the menu sat behind a Redis cache, and the slow path behind it was ignored: cache misses were rare. Then menu edits went from once a month to twice a day. After every edit, the [p95](https://archemist.dev/articles/response-time/) line on the minute-level dashboard jumped. No code had changed. Only the calendar had.
 
 The belief this piece tests: misses are rare, so the uncached path doesn't matter. I rebuilt the setup and edited one price while the menu was read 200 times a second. 41 requests rebuilt the same menu, every database connection was busy, and about 700 readers (685 to 748 across two runs) failed within ten seconds.
 
@@ -21,7 +21,7 @@ When the menu changes, the usual step is to delete the key, so the next read bui
 
 ## The test
 
-The menu belongs to one store: 14 categories, 220 items with sizes and prices, and 60 groups of options (sides, sauces, drinks). As JSON it's 356 KB, 23 KB [gzipped](https://jawlon.medium.com/your-payload-is-too-big-93ae38542743). The app is a small Python API with 4 worker processes and 20 database connections in total, in front of PostgreSQL 18 and Redis 8. Reads from the cache took 2.2 ms.
+The menu belongs to one store: 14 categories, 220 items with sizes and prices, and 60 groups of options (sides, sauces, drinks). As JSON it's 356 KB, 23 KB [gzipped](https://archemist.dev/articles/payload-encoding/). The app is a small Python API with 4 worker processes and 20 database connections in total, in front of PostgreSQL 18 and Redis 8. Reads from the cache took 2.2 ms.
 
 The uncached build is written the way an ORM does it by default: one query for an item's sizes, one for its option groups, one for each group's options, item after item. That's the N+1 query problem, and here it takes 296 ms.
 
@@ -84,7 +84,7 @@ If you own the edit flow, use write-through: the edit builds the new menu and wr
 
 ## Trade-off
 
-The edit gets slower, and it now writes to two places, the database and the cache. That's a dual write, and the two can fail apart, the same shape as [a payment that succeeds while the order fails](https://jawlon.medium.com/your-payment-succeeded-your-order-failed-now-what-894fb3903d17). Here the fix is small: the edit needs a retry and the entry needs a fallback expiry. If the edit tool belongs to another team, a [Transactional Outbox](https://jawlon.medium.com/8-distributed-system-patterns-every-backend-engineer-will-eventually-need-2fb34eea42e7) fits better: the edit records a "menu changed" event together with its own write, and your service rebuilds the cache when the event arrives. Readers see the old menu for a moment. And the edit flow needs a hook, which is often another team's code; that's why the story shipped single-flight. With one menu per store, publishing means rebuilding many menus, so it becomes a background job.
+The edit gets slower, and it now writes to two places, the database and the cache. That's a dual write, and the two can fail apart, the same shape as [a payment that succeeds while the order fails](https://archemist.dev/articles/saga-compensation/). Here the fix is small: the edit needs a retry and the entry needs a fallback expiry. If the edit tool belongs to another team, a [Transactional Outbox](https://jawlon.medium.com/8-distributed-system-patterns-every-backend-engineer-will-eventually-need-2fb34eea42e7) fits better: the edit records a "menu changed" event together with its own write, and your service rebuilds the cache when the event arrives. Readers see the old menu for a moment. And the edit flow needs a hook, which is often another team's code; that's why the story shipped single-flight. With one menu per store, publishing means rebuilding many menus, so it becomes a background job.
 
 ## Principle
 
