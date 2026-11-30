@@ -1,5 +1,5 @@
 ---
-title: "One Edit Empties Your Redis Cache. Who Pays for the Refill?"
+title: "One Edit Empties Your Redis Cache: Reads Go From 2 ms to a 5-Second Timeout"
 description: "At a food-delivery company, the menu sat behind a Redis cache, and the slow path behind it was ignored: cache misses were rare. Then menu edits went from once a month to twice a day. After every edit, the p95 line on the minute-level dashboard jumped. No code had changed. Only the calendar had."
 pubDate: "2026-11-30"
 pillar: "system-design"
