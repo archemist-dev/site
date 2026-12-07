@@ -4,6 +4,7 @@ description: "A pricing job in Python takes 4 seconds, and the usual answer is t
 pubDate: "2026-12-07"
 pillar: "under-the-hood"
 cover: "./cover.png"
+coverDark: "./cover-dark.png"
 coverAlt: "Python and Rust logos. Python is slow. Rewrite it in Rust? Still Python: 19 times faster. Full rewrite: 53 times. Four bars to scale for one job of 100,000 priced orders on an AWS EC2 t3.small: CPython 3.12 as first written 4.0 s; still Python, on PyPy 3.11 with one loop fixed, 0.20 s; one function rewritten in Rust 0.17 s; everything rewritten in Rust 0.07 s."
 labs: "https://github.com/archemist-dev/labs/tree/main/10-python-runtimes"
 draft: false

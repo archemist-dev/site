@@ -4,9 +4,11 @@ description: "At a marketplace app, writes stopped one day. The managed database
 pubDate: "2026-11-23"
 pillar: "under-the-hood"
 cover: "./cover.png"
+coverLight: "./cover-light.png"
 coverAlt: "Nobody inserted. The table grew 2.8x. One slow read for 60 minutes, then disk full and the database read-only. The table file drawn as 4 MB boxes: before, 120 MB of rows; after, 337 MB with 210 MB of it empty."
 linkedin: "https://www.linkedin.com/pulse/your-table-grows-while-nobody-inserts-javlon-tulkinov-tumsf/"
 labs: "https://github.com/archemist-dev/labs/tree/main/08-table-bloat"
+video: "MKD_M6j9ZxE"
 draft: false
 ---
 

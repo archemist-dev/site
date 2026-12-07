@@ -4,6 +4,7 @@ description: "At a food-delivery company, the menu sat behind a Redis cache, and
 pubDate: "2026-11-30"
 pillar: "system-design"
 cover: "./cover.png"
+coverDark: "./cover-dark.png"
 coverAlt: "Redis and PostgreSQL logos. One edit empties your Redis cache. Reads: 2 ms to a 5 s timeout. A timeline of the slowest 1% of reads per second at 200 reads a second: about 4 ms before one edit; right after it, reads fail for 4 seconds; then the database is busy and reads stay slow near 1 s; normal again after 11 s."
 linkedin: "https://www.linkedin.com/pulse/one-edit-empties-your-redis-cache-reads-go-from-2-ms-timeout-javlon-yi1ef"
 labs: "https://github.com/archemist-dev/labs/tree/main/09-cold-cache"

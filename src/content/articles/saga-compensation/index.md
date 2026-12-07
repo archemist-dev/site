@@ -4,6 +4,7 @@ description: "A retry with backoff fixes a failed call. After a payment, it turn
 pubDate: "2026-11-16"
 pillar: "system-design"
 cover: "./cover.png"
+coverLight: "./cover-light.png"
 coverAlt: "The Saga pattern, in plain words: two checkout flows. Retry: paid £11.99, order #1, reply lost, retry, order #2, a double order. Order first: order PENDING, charge with a key, CONFIRMED, one order and 0 refunds."
 linkedin: "https://www.linkedin.com/pulse/your-payment-succeeded-order-failed-now-what-javlon-tulkinov-qix2f"
 labs: "https://github.com/archemist-dev/labs/tree/main/07-saga-compensation"
@@ -34,7 +35,10 @@ Over a year (paid with no order / duplicate orders / refunds; money charged with
 
 The counts follow the rates I chose: plug in yours and they move. With no handling, 1 checkout in 91 takes money and leaves no order, 11 a day. What doesn't move is which fix closes which hole.
 
-![Bar chart of six checkout strategies over a simulated year. Paid with no order: call once 3,997; retry 2,182 plus 1,869 double orders; retry with key 2,182; saga in memory 378; durable saga 0; order first 0.](/articles/saga-compensation/1-each-fix.png)
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="/articles/saga-compensation/1-each-fix.png">
+<img src="/articles/saga-compensation/1-each-fix-light.png" alt="Bar chart of six checkout strategies over a simulated year. Paid with no order: call once 3,997; retry 2,182 plus 1,869 double orders; retry with key 2,182; saga in memory 378; durable saga 0; order first 0.">
+</picture>
 
 ## A timeout is a question, not an answer
 
@@ -42,7 +46,10 @@ A timeout means "I don't know". In this test, half the timed-out calls had alrea
 
 The fix is an idempotency key: the client sends the same key, the checkout id, on every attempt. The order service stores it with the order, in the same transaction, and a repeat with that key returns the existing order instead of a new one. Payment providers already work this way (Stripe calls it Idempotency-Key). Your order service should too.
 
-![Two lanes. Without a key: create, order 1 is made, the reply is lost, retry, order 2 is made. With the same key: create with key c42, order 1 is made, the reply is lost, retry, the same order 1 comes back.](/articles/saga-compensation/2-timeout.png)
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="/articles/saga-compensation/2-timeout.png">
+<img src="/articles/saga-compensation/2-timeout-light.png" alt="Two lanes. Without a key: create, order 1 is made, the reply is lost, retry, order 2 is made. With the same key: create with key c42, order 1 is made, the reply is lost, retry, the same order 1 comes back.">
+</picture>
 
 The key only makes retries safe. It can't turn a "no" into a "yes".
 
@@ -74,7 +81,10 @@ This is still the saga from row 5, with durable state. The order row holds the s
 
 It moves the "unknown" rather than removing it. A charge can time out too, so retry it with the same key, or ask the provider, before cancelling the order. And while an order is PENDING, nothing ships it, counts it or emails about it.
 
-![Flow: PENDING order, then charge with the key, then CONFIRMED. A rejected PENDING order takes nothing. A crash after the charge goes to a sweeper, which asks the provider and confirms the order. 0 refunds.](/articles/saga-compensation/3-order-first.png)
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="/articles/saga-compensation/3-order-first.png">
+<img src="/articles/saga-compensation/3-order-first-light.png" alt="Flow: PENDING order, then charge with the key, then CONFIRMED. A rejected PENDING order takes nothing. A crash after the charge goes to a sweeper, which asks the provider and confirms the order. 0 refunds.">
+</picture>
 
 ## The cheap fixes first
 

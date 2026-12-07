@@ -4,6 +4,7 @@ description: "Your UUID primary key works fine today. Until the table grows. In 
 pubDate: "2026-10-27"
 pillar: "under-the-hood"
 cover: "./cover.png"
+coverLight: "./cover-light.png"
 coverAlt: "Title: Same UUID, 14x faster inserts. Same 16 bytes, different order. Line chart, inserts per second up to 10 million rows on PostgreSQL 18: UUIDv7 ends at 93k per second, UUIDv4 falls to 6.6k. Archemist logo in the corner."
 linkedin: "https://www.linkedin.com/pulse/why-your-inserts-slow-down-table-grows-how-fix-javlon-tulkinov-ihvof"
 labs: "https://github.com/archemist-dev/labs/tree/main/03-uuid-keys"
@@ -28,7 +29,10 @@ Most teams pick UUIDv7 because it sorts by time. That's the nice part. The real 
 
 I loaded the same 10 million order rows into PostgreSQL three times. Only the ID changed: a counter, a random UUID (v4) and a time-ordered UUID (v7).
 
-![Line chart, inserts per second against rows in the table, up to 10 million rows, PostgreSQL limited to 512 MB: bigint ends at 204k per second, UUIDv7 at 93k, UUIDv4 falls to 6.6k.](/articles/uuid-keys/3-insert-rate.png)
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="/articles/uuid-keys/3-insert-rate.png">
+<img src="/articles/uuid-keys/3-insert-rate-light.png" alt="Line chart, inserts per second against rows in the table, up to 10 million rows, PostgreSQL limited to 512 MB: bigint ends at 204k per second, UUIDv7 at 93k, UUIDv4 falls to 6.6k.">
+</picture>
 
 At the start, all three were fast. By 10 million rows, the counter inserted 204,000 rows a second, UUIDv7 93,000, and UUIDv4 6,600. Same 16 bytes as v7, 14x slower.
 
@@ -36,7 +40,10 @@ At the start, all three were fast. By 10 million rows, the counter inserted 204,
 
 A primary key is stored in a B-tree: sorted pages, oldest keys on the left, newest on the right. Every insert has to go to the page where its key belongs.
 
-![Diagram of a primary key B-tree with 8 leaf pages, oldest to newest, 6 inserts: UUIDv4 inserts land on 6 different pages, UUIDv7 inserts all land on 1 page at the right edge.](/articles/uuid-keys/1-insert-pattern.png)
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="/articles/uuid-keys/1-insert-pattern.png">
+<img src="/articles/uuid-keys/1-insert-pattern-light.png" alt="Diagram of a primary key B-tree with 8 leaf pages, oldest to newest, 6 inserts: UUIDv4 inserts land on 6 different pages, UUIDv7 inserts all land on 1 page at the right edge.">
+</picture>
 
 A time-ordered key always belongs at the right edge. Inserts go to the same few pages, which stay in memory.
 
@@ -46,7 +53,10 @@ A random key belongs anywhere, so each insert lands on a different page. When th
 
 UUIDv7 is still 128 bits and still unique without coordination. It just puts the time first:
 
-![UUID layout from RFC 9562, same 128 bits. UUIDv7 example 01a17e84-e100-71c4-9e2b-5f8a1d3c6e90: the first 12 hex digits are the time, 48 bits in milliseconds, then 6 version and variant bits and 74 random bits. UUIDv4 example b42410ee-132f-42ee-9e4f-09a6485c95b8: 122 random bits and 6 version and variant bits.](/articles/uuid-keys/2-bit-layout.png)
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="/articles/uuid-keys/2-bit-layout.png">
+<img src="/articles/uuid-keys/2-bit-layout-light.png" alt="UUID layout from RFC 9562, same 128 bits. UUIDv7 example 01a17e84-e100-71c4-9e2b-5f8a1d3c6e90: the first 12 hex digits are the time, 48 bits in milliseconds, then 6 version and variant bits and 74 random bits. UUIDv4 example b42410ee-132f-42ee-9e4f-09a6485c95b8: 122 random bits and 6 version and variant bits.">
+</picture>
 
 Look at one: `01a17e84-e100-71c4-9e2b-5f8a1d3c6e90`. The first 12 hex digits, `01a17e84e100`, are the milliseconds since 1970: 27 October 2026, 18:00 UTC. The `7` after them is the version. The rest is random. So an ID made a second later sorts after this one. A v4 keeps its `4` in the same place, and everything else is random (RFC 9562).
 
@@ -76,7 +86,10 @@ Before you migrate IDs, try the cheap options.
 
 **Keep a bigint key, add a random public ID.** The primary key stays tidy. But the public ID needs a unique index to be looked up, and that index scatters inserts the same way: 410 s, close to plain v4. It also wrote the most write-ahead log per row, because every row now goes into two indexes.
 
-![Bar chart, seconds to load 10 million rows: bigint 58, UUIDv7 90, UUIDv4 391, UUIDv4 with fillfactor 70 514, bigint with a public UUIDv4 410.](/articles/uuid-keys/4-levels.png)
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="/articles/uuid-keys/4-levels.png">
+<img src="/articles/uuid-keys/4-levels-light.png" alt="Bar chart, seconds to load 10 million rows: bigint 58, UUIDv7 90, UUIDv4 391, UUIDv4 with fillfactor 70 514, bigint with a public UUIDv4 410.">
+</picture>
 
 The problem follows the random column, not the primary key. Any random value with an index pays it.
 
