@@ -4,6 +4,7 @@ description: "Same AI reviewer, same bug. With the rule written in a comment, it
 pubDate: "2026-11-09"
 pillar: "ai"
 cover: "./cover.png"
+coverLight: "./cover-light.png"
 coverAlt: "Title: Same bug. Same AI reviewer. Two code cards with the same line, discount = 10% of (items + delivery). Top card has the comment \"promo: item subtotal only\": blocked 3 of 3, AI says \"breaks the written terms\". Bottom card, comment deleted: missed 3 of 3, AI says \"a business decision\". Claude Code review, 3 runs each. Archemist logo in the corner."
 linkedin: "https://www.linkedin.com/pulse/your-ai-reviewer-only-knows-rules-you-wrote-down-javlon-tulkinov-n1oxf"
 labs: "https://github.com/archemist-dev/labs/tree/main/05-ai-review"
@@ -35,7 +36,10 @@ At a delivery platform, couriers carried chained orders: several orders on one t
 
 The code read each courier's orders from a copy of the data that ran a few seconds behind, built for the dispatch screen. When an order moved from one courier to another, the copy still showed the old picture. A new order that arrived in those seconds went to a courier who no longer went there. Every call returned success. It was found later, from customer and ops complaints.
 
-![The copy was seconds behind. Order A just moved from courier_7 to courier_9. Real data: courier_9 has A. Screen copy, seconds behind: courier_7 still has A. New order N, next to A, went to courier_7 (read from the copy); it should go to courier_9 (real data). No error.](/articles/ai-review/2-stale-view.png)
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="/articles/ai-review/2-stale-view.png">
+<img src="/articles/ai-review/2-stale-view-light.png" alt="The copy was seconds behind. Order A just moved from courier_7 to courier_9. Real data: courier_9 has A. Screen copy, seconds behind: courier_7 still has A. New order N, next to A, went to courier_7 (read from the copy); it should go to courier_9 (real data). No error.">
+</picture>
 
 The lag wasn't hidden. The rule that the copy is for screens, not for decisions, was written nowhere.
 
@@ -45,7 +49,10 @@ I rebuilt this bug in the test, with that rule deleted too. The AI reviewer saw 
 
 The test has 10 bugs like these. Each one looks correct in the diff and breaks a rule that lives somewhere else. With the rules written in the code, the reviewer caught all 10, in every run. With the rules deleted, it still caught 8.
 
-![Delete the comments: 8 of 10 caught. 10 silent bugs, same AI reviewer, same code. Rule shows in the code (8 bugs, e.g. km vs metres): 8 of 8 caught with the comment kept, 8 of 8 with it deleted. Rule only in a comment (2 bugs, promo and stale copy): 2 of 2 kept, 0 of 2 deleted.](/articles/ai-review/1-written-vs-not.png)
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="/articles/ai-review/1-written-vs-not.png">
+<img src="/articles/ai-review/1-written-vs-not-light.png" alt="Delete the comments: 8 of 10 caught. 10 silent bugs, same AI reviewer, same code. Rule shows in the code (8 bugs, e.g. km vs metres): 8 of 8 caught with the comment kept, 8 of 8 with it deleted. Rule only in a comment (2 bugs, promo and stale copy): 2 of 2 kept, 0 of 2 deleted.">
+</picture>
 
 The 8 break a rule the code itself shows: a distance in kilometres compared with a limit in metres, right next to a function that returns metres; an error the caller already catches by name. Code counts as writing too.
 

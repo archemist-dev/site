@@ -17,6 +17,9 @@ const articles = defineCollection({
 			pubDate: z.coerce.date(),
 			pillar: z.string(),
 			cover: image(),
+			// The cover in the other color mode, when the vault has one; cards pick by theme.
+			coverLight: image().optional(),
+			coverDark: image().optional(),
 			coverAlt: z.string(),
 			linkedin: z.string().url().optional(),
 			labs: z.string().url().optional(),

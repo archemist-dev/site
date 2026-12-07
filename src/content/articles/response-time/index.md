@@ -4,6 +4,7 @@ description: "Same request. Same response. Same size. 0.3 seconds, then 0.9 seco
 pubDate: "2026-11-02"
 pillar: "under-the-hood"
 cover: "./cover.png"
+coverLight: "./cover-light.png"
 coverAlt: "Title: Same request. 0.3 s, then 0.9 s. Same bytes, nothing broken. Two bars to scale, Sydney to a server in Frankfurt: a reused connection, request out, 4.8 ms of server work, response back; a new connection with TCP and TLS setup first, then the same request. Archemist logo in the corner."
 linkedin: "https://www.linkedin.com/pulse/why-same-request-fast-slow-how-fix-javlon-tulkinov-xji3f"
 labs: "https://github.com/archemist-dev/labs/tree/main/04-response-time"
@@ -38,7 +39,10 @@ I measured three things from the client: one request split into stages (from bot
 
 ## Where the 0.9 seconds go
 
-![Timeline of the same request to scale, server in Frankfurt, p50. Sydney new connection: TCP and TLS setup of 588 ms, request out, 4.8 ms of service time, response back, response time 887 ms. Sydney reused connection: 299 ms. London new connection: 44 ms. London reused: 17.6 ms. Legend: latency, service time.](/articles/response-time/1-timeline.png)
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="/articles/response-time/1-timeline.png">
+<img src="/articles/response-time/1-timeline-light.png" alt="Timeline of the same request to scale, server in Frankfurt, p50. Sydney new connection: TCP and TLS setup of 588 ms, request out, 4.8 ms of service time, response back, response time 887 ms. Sydney reused connection: 299 ms. London new connection: 44 ms. London reused: 17.6 ms. Legend: latency, service time.">
+</picture>
 
 On a new connection, before your code sees a single byte:
 
@@ -56,7 +60,10 @@ Distance doesn't change your code. It multiplies everything around it: a new con
 
 Next, the same request under load, from London. First I measured the server's max: about 205 requests a second. Then I sent requests at 20% to 90% of that, at random intervals like real users, not one after another. Each request was timed from when it was due, not when it was sent, so a slow server can't hide the requests it delayed.
 
-![Line chart, log scale, latency in ms against load from 20% to 90% of max throughput, London client. Service time flat at 4.8 ms. p50 flat near 18 ms, rising to about 36 ms at 90%. p99 from two identical runs crosses: 270 vs 56 ms at 70% load, 422 vs 72 ms at 80%.](/articles/response-time/2-load.png)
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="/articles/response-time/2-load.png">
+<img src="/articles/response-time/2-load-light.png" alt="Line chart, log scale, latency in ms against load from 20% to 90% of max throughput, London client. Service time flat at 4.8 ms. p50 flat near 18 ms, rising to about 36 ms at 90%. p99 from two identical runs crosses: 270 vs 56 ms at 70% load, 422 vs 72 ms at 80%.">
+</picture>
 
 Service time never moved: 4.8 ms at every step. What changed was the wait in line, so latency grew.
 
@@ -72,7 +79,10 @@ That's the point of two runs: the typical request repeats, the tail doesn't. If 
 
 A page or an API that calls several services in parallel waits for the slowest one. I took the measured latencies and built pages of 1, 5, 10 and 50 calls from them. This assumes the calls are independent and behave like this server; real services differ, but the effect is the same.
 
-![Four grids of 100 pages, pages that hit at least one call slower than p99: 1 call 1%, 5 calls 5%, 10 calls 10%, 50 calls 39%. Typical page wait at 90% load: 33-39 ms, 77-164 ms, 109-224 ms, 191-302 ms.](/articles/response-time/3-fan-out.png)
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="/articles/response-time/3-fan-out.png">
+<img src="/articles/response-time/3-fan-out-light.png" alt="Four grids of 100 pages, pages that hit at least one call slower than p99: 1 call 1%, 5 calls 5%, 10 calls 10%, 50 calls 39%. Typical page wait at 90% load: 33-39 ms, 77-164 ms, 109-224 ms, 191-302 ms.">
+</picture>
 
 By definition, 1% of calls are slower than p99. A page of 10 calls hits at least one of them 10% of the time. A page of 50 calls, 39% of the time. The math is simple: 1 - 0.99^n. The tested numbers match it.
 

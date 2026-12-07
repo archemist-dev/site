@@ -243,3 +243,22 @@ img {
 	flex-wrap: wrap;
 	gap: 0.6rem;
 }
+
+/* Article cards with a cover per color mode (ArticleCard): show the one that matches the theme. */
+img[data-cover='light'] {
+	display: none;
+}
+@media (prefers-color-scheme: light) {
+	:root:not([data-theme='dark']) img[data-cover='light'] {
+		display: block;
+	}
+	:root:not([data-theme='dark']) img[data-cover='dark'] {
+		display: none;
+	}
+}
+:root[data-theme='light'] img[data-cover='light'] {
+	display: block;
+}
+:root[data-theme='light'] img[data-cover='dark'] {
+	display: none;
+}

@@ -10,12 +10,18 @@ interface Props {
 }
 
 const { article, featured = false } = Astro.props;
-const { title, description, pubDate, pillar, cover, draft } = article.data;
+const { title, description, pubDate, pillar, cover, coverLight, coverDark, draft } = article.data;
+// One cover per color mode when the article has both; CSS shows the one matching the theme.
+const covers = coverLight || coverDark
+	? [{ src: coverDark ?? cover, mode: 'dark' }, { src: coverLight ?? cover, mode: 'light' }]
+	: [{ src: cover, mode: undefined }];
 ---
 
 <li class:list={{ featured }}>
 	<a href={`/articles/${article.id}/`}>
-		<Image src={cover} alt="" widths={[480, 720, 1080]} sizes="(max-width: 720px) 100vw, 540px" loading={featured ? 'eager' : 'lazy'} />
+		{covers.map(({ src, mode }) => (
+			<Image src={src} alt="" data-cover={mode} widths={[480, 720, 1080]} sizes="(max-width: 720px) 100vw, 540px" loading={featured && !mode ? 'eager' : 'lazy'} />
+		))}
 		<div class="body">
 			<p class="eyebrow">
 				<FormattedDate date={pubDate} /> · {PILLARS[pillar] ?? pillar}{draft && ' · DRAFT'}

@@ -75,6 +75,13 @@ function syncTopic({ dir, file }) {
 		mkdirSync(dir, { recursive: true });
 	}
 	copyImage(coverPath, join(folder, 'cover.png'));
+	// The other mode's cover, when the vault has it ("<name> Cover.png" and "<name> Cover Light.png"):
+	// article cards show the one that matches the reader's theme; cover.png stays the link-preview image.
+	const namedLight = / Light\.png$/.test(coverPath);
+	const otherPath = namedLight ? coverPath.replace(/ Light\.png$/, '.png') : coverPath.replace(/\.png$/, ' Light.png');
+	const otherName = namedLight ? 'cover-dark.png' : 'cover-light.png';
+	const hasOther = existsSync(join(VAULT, otherPath));
+	if (hasOther) copyImage(otherPath, join(folder, otherName));
 
 	const lines = body.split(/\r?\n/);
 	const out = [];
@@ -125,6 +132,7 @@ function syncTopic({ dir, file }) {
 		pubDate: String(meta.publish_date),
 		pillar: meta.pillar ?? 'architecture',
 		cover: './cover.png',
+		...(hasOther && { [namedLight ? 'coverDark' : 'coverLight']: `./${otherName}` }),
 		coverAlt,
 		...(linkedin && { linkedin }),
 		...(labs && { labs }),
