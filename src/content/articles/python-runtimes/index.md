@@ -1,5 +1,5 @@
 ---
-title: "Before You Rewrite Python in Rust: 19x Faster Without Leaving Python"
+title: "Python Ran 19x Faster Without Rust"
 description: "A pricing job in Python takes 4 seconds, and the usual answer is to rewrite the hot path in Rust. That means a second language in the repository and a new build step in every deploy."
 pubDate: "2026-12-07"
 pillar: "under-the-hood"
