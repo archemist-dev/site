@@ -6,6 +6,7 @@ pillar: "under-the-hood"
 cover: "./cover.png"
 coverDark: "./cover-dark.png"
 coverAlt: "Amazon CloudFront and Cloudflare logos. The server answers in 4.8 ms. The user waits 790 ms: 3 round trips across the planet. Through CloudFront 260 ms; at its 5 s default 760 ms. On the right, a dotted globe seen from the south, with three paths arching from a user in Sydney to a server in Frankfurt, labelled TCP, TLS and request."
+linkedin: "https://www.linkedin.com/pulse/cloudfront-made-far-user-3x-faster-one-default-undid-javlon-tulkinov-i7q1f"
 labs: "https://github.com/archemist-dev/labs/tree/main/11-edge-handshake"
 draft: false
 ---
