@@ -1,5 +1,5 @@
 ---
-title: "A 4.8 ms Server, 790 ms Away. CloudFront Cut It to 260 ms After One Default Changed."
+title: "CloudFront Made a Far User 3x Faster. One Default Undid It."
 description: "A server in Frankfurt answers an order request in 4.8 ms. A user in Sydney waits 790 ms for that answer, and the server's dashboard shows only the 4.8 ms."
 pubDate: "2026-12-14"
 pillar: "under-the-hood"
