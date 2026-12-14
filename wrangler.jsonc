@@ -5,5 +5,7 @@
 	"assets": {
 		"directory": "./dist",
 		"not_found_handling": "404-page"
-	}
+	},
+	// Empty on purpose: Cloudflare's branch builds run `wrangler preview`, which refuses to run without this block.
+	"previews": {}
 }
