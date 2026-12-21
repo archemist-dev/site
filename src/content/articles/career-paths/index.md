@@ -1,5 +1,5 @@
 ---
-title: "3 Roles Software Engineers Should Focus On in 2027. AI Architect Isn't One"
+title: "3 Roles to Focus On in 2027: Staff Engineer, AI Engineer, Forward Deployed Engineer"
 description: "One tech company in eight is hiring a forward deployed engineer. One in 35 is hiring an AI architect, and about half of those jobs are at two AI labs."
 pubDate: "2026-12-21"
 pillar: "career"
