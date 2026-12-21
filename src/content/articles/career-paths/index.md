@@ -5,7 +5,7 @@ pubDate: "2026-12-21"
 pillar: "career"
 cover: "./cover.png"
 coverDark: "./cover-dark.png"
-coverAlt: "200k+ job posts analyzed, December 2026. Where the jobs are in 2027: the roles that grew, what they pay, by region. US posted pay range: staff engineer $200k to $275k, AI engineer $180k to $254k, forward deployed $170k to $240k. AI architect: 1 in 35 hiring. Under them, a dotted world map with each region marked by its pay in US dollars. Middle of posted pay for all tech jobs: US $193k, UK $146k, Canada $115k, Europe $93k, Singapore $68k, Latin America $26k. Developer survey median, where no job post states pay: Middle East $60k, CIS $26k, Africa $9k. The rest of Asia and Oceania have no figure."
+coverAlt: "200k+ job posts analyzed, December 2026. The job map for 2027: the roles that grew, what they pay, by region. US posted pay range: staff engineer $200k to $275k, AI engineer $180k to $254k, forward deployed $170k to $240k. AI architect: 1 in 35 hiring. Under them, a dotted world map with each region marked by its pay in US dollars. Middle of posted pay for all tech jobs: US $193k, UK $146k, Canada $115k, Europe $93k, Singapore $68k, Latin America $26k. Developer survey median, where no job post states pay: Middle East $60k, CIS $26k, Africa $9k. The rest of Asia and Oceania have no figure."
 labs: "https://github.com/archemist-dev/labs/tree/main/12-career-paths"
 draft: false
 ---
