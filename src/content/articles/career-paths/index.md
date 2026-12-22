@@ -5,7 +5,7 @@ pubDate: "2026-12-21"
 pillar: "career"
 cover: "./cover.png"
 coverDark: "./cover-dark.png"
-coverAlt: "200k+ job posts analyzed, December 2026. The job map for 2027: the roles that grew, what they pay, by region. US posted pay range: staff engineer $200k to $275k, AI engineer $180k to $254k, forward deployed $170k to $240k. AI architect: 1 in 35 hiring. Under them, a dotted world map with each region marked by its pay in US dollars. Middle of posted pay for all tech jobs: US $193k, UK $146k, Canada $115k, Europe $93k, Singapore $68k, Latin America $26k. Developer survey median, where too few job posts state pay: Middle East $60k, CIS $26k, Africa $9k, the rest of Asia $20k, Oceania $98k."
+coverAlt: "The job map for 2027, from 200k+ job posts: staff engineer, AI engineer and forward deployed engineer are the roles that grew. A dotted world map shows posted tech pay by region, from $193k in the US to $26k in Latin America."
 labs: "https://github.com/archemist-dev/labs/tree/main/12-career-paths"
 draft: false
 ---
@@ -19,10 +19,10 @@ Three roles grew: staff engineer, AI engineer and forward deployed engineer. The
 ## What I counted
 
 <picture>
-<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/8-sources-phone.png">
-<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/8-sources-phone-light.png">
-<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/8-sources.png">
-<img src="/articles/career-paths/8-sources-light.png" alt="Where the open jobs come from. 200,543 open job postings read, by source, December 2026. Company job boards: 132,194 (66%), of which Greenhouse 54,166, SmartRecruiters 32,450, Ashby 22,989, Lever 15,494 and 6 more hiring systems 7,095. Job portals and feeds: 68,349 (34%), of which Himalayas remote jobs 48,215, Singapore job portal 8,021, Germany job portal 6,378 and 6 smaller feeds 5,735. Every posting read is counted, before the tech-title filter.">
+<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/1-sources-phone.png">
+<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/1-sources-phone-light.png">
+<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/1-sources.png">
+<img src="/articles/career-paths/1-sources-light.png" alt="The 200,543 open job postings counted in December 2026, by source: 66% from company job boards and 34% from job portals and feeds.">
 </picture>
 
 The chart shows the open jobs, read in December 2026. Two thirds come from the public job boards of 2,246 companies. The rest come from the government job portals of Germany and Singapore, from Himalayas, a board for remote jobs, and from six smaller feeds.
@@ -36,10 +36,10 @@ Two limits apply to every number below. The hiring threads lean towards US start
 ## Three roles that grew
 
 <picture>
-<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/1-growth-phone.png">
-<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/1-growth-phone-light.png">
-<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/1-growth.png">
-<img src="/articles/career-paths/1-growth-light.png" alt="Three roles grew in job posts. Share of Hacker News &quot;Who is hiring?&quot; posts naming the role, 48,844 posts, 2019 to 2026. Staff / principal rose from 2.1% to 10.3%, AI engineer from 0.3% to 7.1%, forward deployed engineer from 0.2% to 3.7%. Backend fell from 17.6% to 11.9% and SRE / platform from 13.1% to 9.9%.">
+<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/2-growth-phone.png">
+<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/2-growth-phone-light.png">
+<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/2-growth.png">
+<img src="/articles/career-paths/2-growth-light.png" alt="Share of Hacker News hiring posts, 2019 to 2026: staff engineer rose from 2.1% to 10.3%, AI engineer from 0.3% to 7.1% and forward deployed engineer from 0.2% to 3.7%.">
 </picture>
 
 The chart comes from the hiring threads alone, because they are the one source here with eight years of history. A job portal shows the jobs open today, not the ones it listed in 2019.
@@ -55,10 +55,10 @@ The gray lines need the second check most. The threads show backend and SRE or p
 ## The titles everyone talks about
 
 <picture>
-<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/2-hype-phone.png">
-<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/2-hype-phone-light.png">
-<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/2-hype.png">
-<img src="/articles/career-paths/2-hype-light.png" alt="The jobs are under other titles. Share of 1,838 companies with at least one opening, 10 job-board systems, December 2026. Where the openings are: staff / principal 25.4% (1 in 4), AI engineer 18.2% (1 in 5), forward deployed engineer 12.5% (1 in 8), SRE / platform 31.9% (1 in 3), engineering manager 21.3% (1 in 5), backend 20.0% (1 in 5), solutions architect 8.1% (1 in 12), software architect 4.2% (1 in 24). The titles called hot: AI agent engineer 6.7% (1 in 15), AI security 1.8% (1 in 54), AI architect 2.9% (1 in 35).">
+<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/3-hype-phone.png">
+<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/3-hype-phone-light.png">
+<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/3-hype.png">
+<img src="/articles/career-paths/3-hype-light.png" alt="Share of 1,838 tech companies with an open job, by title: staff engineer 25.4%, AI engineer 18.2%, forward deployed engineer 12.5%. AI architect is at 2.9% and AI security at 1.8%.">
 </picture>
 
 For all three hot titles on the chart the work exists, and employers hire for it under an older title.
@@ -77,7 +77,7 @@ AI agent engineer is the one hot title with real openings, and the work is wider
 <source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/4-frontend-phone.png">
 <source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/4-frontend-phone-light.png">
 <source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/4-frontend.png">
-<img src="/articles/career-paths/4-frontend-light.png" alt="Frontend fell, product engineer rose. Share of Hacker News &quot;Who is hiring?&quot; posts naming the title, 2019 to 2026. Frontend fell from 17.1% to 3.6%. Product engineer rose from 0.9% to 7.4%. Full-stack went from 15.8% to 13.7%, with 17.0% in 2025.">
+<img src="/articles/career-paths/4-frontend-light.png" alt="Frontend fell from 17.1% to 3.6% of Hacker News hiring posts between 2019 and 2026, while product engineer rose from 0.9% to 7.4%.">
 </picture>
 
 Frontend titles, "web developer" and "React developer" included, were named in 15% to 17% of posts in the hiring threads until 2022 and fell to a fifth of that by 2026. The share of developers who call themselves frontend developers fell in all nine regions of the Stack Overflow survey, and Sweden's ads show the same fall, more slowly. The screen is still built, mostly by engineers who also build the service behind it: 277 of the 1,838 companies hire a full-stack engineer and 206 a product engineer, against 154 that hire a frontend engineer.
@@ -89,10 +89,10 @@ Backend and mobile titles show a smaller move, and only in the threads: backend 
 ## Where you live changes the answer
 
 <picture>
-<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/3-regions-phone.png">
-<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/3-regions-phone-light.png">
-<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/3-regions.png">
-<img src="/articles/career-paths/3-regions-light.png" alt="Where you live changes the answer. Share of hiring companies with an opening for the role, company job boards, December 2026, in the US, Canada, UK, Europe, Middle East, Asia, Oceania and Latin America. Staff / principal: 33.6%, 32.9%, 22.2%, 24.4%, 23.3%, 29.9%, 13.8%, 15.4%. AI engineer: 19.1%, 12.1%, 13.8%, 15.7%, 14.0%, 15.8%, 7.3%, 7.7%. Forward deployed: 18.4%, 6.3%, 12.0%, 9.3%, 8.1%, 10.4%, 8.3%, 6.9%. SRE / platform: 34.5%, 22.2%, 23.2%, 30.7%, 17.4%, 31.0%, 19.3%, 19.2%. Engineering manager: 22.8%, 20.8%, 15.3%, 20.3%, 11.6%, 17.1%, 5.5%, 10.8%. Backend: 15.4%, 17.9%, 12.7%, 25.6%, 16.3%, 19.0%, 4.6%, 15.4%. Frontend: 7.7%, 6.3%, 3.2%, 7.0%, 4.7%, 9.4%, 1.8%, 5.4%. The US has the highest share for staff / principal, AI engineer, forward deployed, SRE / platform and engineering manager, and Europe for backend. CIS and Africa: too few jobs.">
+<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/5-regions-phone.png">
+<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/5-regions-phone-light.png">
+<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/5-regions.png">
+<img src="/articles/career-paths/5-regions-light.png" alt="Share of hiring companies with an opening for each software engineering role, in eight regions. The US leads for staff engineer, AI engineer and forward deployed engineer, and Europe for backend.">
 </picture>
 
 The chart shows today's openings on the company boards, by the location of each job. Many of those companies are American companies hiring abroad, so the two government portals add the local view. Germany's portal puts data engineer (118 companies) and architect (107) first among named paths, ahead of AI engineer (77). Singapore's puts SRE and platform work first, at one hiring company in five.
@@ -102,10 +102,10 @@ The Middle East, Oceania and Latin America have 86 to 130 companies each, so rea
 Pay differs by region far more than the mix of roles does.
 
 <picture>
-<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/9-pay-phone.png">
-<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/9-pay-phone-light.png">
-<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/9-pay.png">
-<img src="/articles/career-paths/9-pay-light.png" alt="Posted pay by region and role. Middle of the posted yearly range in US dollars, job posts, December 2026, European Central Bank rates of 18 December 2026. Numbers with 20 or more postings. All tech jobs: US $193k, Canada $115k, UK $146k, Europe $93k, Singapore $68k, Latin America $26k. Staff / principal: US $238k, Canada $138k, Europe $101k, Singapore $98k. AI engineer: US $220k, Singapore $74k. Forward deployed: US $205k, Singapore $97k. Software engineer: US $205k, Canada $115k, Europe $85k, Singapore $71k, Latin America $27k. Backend: US $206k, Canada $115k, Europe $110k, Singapore $74k. Frontend: US $213k, Singapore $65k. SRE / platform: US $207k, Canada $114k, Europe $83k, Singapore $71k. Solutions architect: US $214k, Singapore $97k. Software architect: US $198k, Singapore $115k. Engineering manager: US $255k, Europe $110k, Singapore $115k. ML engineer: US $238k, Singapore $90k. Data engineer: US $200k, Singapore $74k. Another 22 numbers have 5 to 19 postings and are shown lighter and without a bar, for direction only, among them AI engineer in Canada $123k and in Europe $96k, and forward deployed in Canada $131k, the UK $204k and Europe $128k. Cells with under 5 postings are empty.">
+<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/6-pay-phone.png">
+<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/6-pay-phone-light.png">
+<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/6-pay.png">
+<img src="/articles/career-paths/6-pay-light.png" alt="Posted software engineer pay by region and role, in US dollars. Backend is posted at $206k in the US, $115k in Canada, $110k in Europe and $74k in Singapore.">
 </picture>
 
 The chart shows the middle of the yearly range a job post states, converted to US dollars at the European Central Bank's rates of 18 December 2026. A bold number with a bar next to it has 20 or more postings that state a range. Outside the US few do, so most of Asia, Africa, the Middle East, Oceania and the CIS are missing, and the lighter numbers without a bar, from 5 to 19 postings, are direction only. The same backend title is posted at a little over half the US pay in Canada and Europe and at about a third in Singapore. In Singapore the customer-facing roles, FDE and solutions architect, are posted about 30% above backend.
@@ -113,10 +113,10 @@ The chart shows the middle of the yearly range a job post states, converted to U
 ## Where to go from where you are
 
 <picture>
-<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/5-where-to-go-phone.png">
-<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/5-where-to-go-phone-light.png">
-<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/5-where-to-go.png">
-<img src="/articles/career-paths/5-where-to-go-light.png" alt="Where to go from where you are. For each path: outlook from the job data, then how far the move is from five starts, in this order: any software engineer, frontend, backend, mobile, and DevOps or SRE. A is best, D is worst; for the move, A is about 3 months, B 6 to 12 months, C 1 to 2 years, D a hard gate. Staff / principal: A; C, C, C, C, C. AI engineer: A; A, B, A, C, B. Forward deployed engineer: A; B, B, B, C, B. Product engineer: B; B, B, B, B, C. SRE / platform: B; B, C, B, C, none (the start itself). AI agent engineer: B; A, B, A, C, B. Engineering manager: B; B, B, B, B, B. ML / AI infra: B; C, D, B, D, A. Systems programming: C; C, D, C, C, C. Mobile: C; B, B, B, none (the start itself), C. ML engineer: B; C, D, C, D, C. Data scientist: C; C, D, C, D, C. Solutions architect: B; B, C, B, C, B. Software architect: C; C, C, C, C, C. AI security: C; D, D, D, D, D. AI architect: C; D, D, D, D, D.">
+<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/7-where-to-go-phone.png">
+<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/7-where-to-go-phone-light.png">
+<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/7-where-to-go.png">
+<img src="/articles/career-paths/7-where-to-go-light.png" alt="Career moves for software engineers, graded A to D: outlook for 16 roles and how far each is from frontend, backend, mobile and DevOps. Staff engineer, AI engineer and forward deployed engineer have outlook A.">
 </picture>
 
 The letters are my judgment from these counts. Outlook A means hiring grew several times over in the hiring threads and a second source backs it: another trend, a published report or a new survey answer. B means it grows slowly, grows in one source only or is open at many companies. C means it is small and flat, or falling in every source that has a trend for it. The other letters say how far the move is: A about three months, B six to twelve months, C one to two years, and D needs something you can't learn quickly, like a public security record. The letters assume you have the years a path asks for, and a dash marks the start itself.
@@ -126,10 +126,10 @@ For a backend engineer the best moves are also the easiest: AI engineer and AI a
 The chart has two more starts. From mobile the closest move is product engineer as well: React is already named in 24% of mobile jobs, and React Native or Flutter in 32%. The AI paths are further from mobile than from frontend, because Python, LLMs and a service are all new. From DevOps, SRE or platform work the closest move is ML infrastructure: Python, Kubernetes and observability are must-haves in both, and GPUs and model serving are the new part. AI engineer is one step further, with Python and cloud already in hand.
 
 <picture>
-<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/10-posted-pay-phone.png">
-<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/10-posted-pay-phone-light.png">
-<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/10-posted-pay.png">
-<img src="/articles/career-paths/10-posted-pay-light.png" alt="Posted pay by role, US. Posted yearly pay range in US job posts that state one, December 2026: middle of the range and number of posts. AI architect $266k (41 posts), engineering manager $255k (291), ML engineer $238k (174), staff / principal $238k (1,075), AI agent engineer $237k (65), AI engineer $220k (162), solutions architect $214k (164), mobile $213k (97), frontend $213k (59), SRE / platform $207k (564), backend $206k (181), forward deployed $205k (183), product engineer $205k (51), software engineer (general) $205k (1,339), systems programming $204k (130), software architect $198k (34).">
+<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/8-posted-pay-phone.png">
+<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/8-posted-pay-phone-light.png">
+<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/8-posted-pay.png">
+<img src="/articles/career-paths/8-posted-pay-light.png" alt="Posted yearly pay in US job posts, by role: AI architect $266k, staff engineer $238k, AI engineer $220k, backend $206k and forward deployed engineer $205k.">
 </picture>
 
 The chart shows the 7,249 US job posts on the company boards that state a yearly pay range. Backend, FDE, product engineer and the general software engineer title are within $2,000 of each other, and AI engineer is about $14,000 above them. Staff and engineering manager pay more because they ask for more years. FDE asks for fewer: 13% of its postings want 8 or more years, against 21% of all tech postings.
@@ -141,10 +141,10 @@ Four paths go deep instead: systems programming (kernels, compilers, database en
 I also counted skills: for each path, how many of its job descriptions on the company boards (28,265 tech jobs) name each skill. A skill is a must-have when 40% or more of the path's jobs name it, and a level-up when 10% to 40% name it and it appears at least 1.5 times as often as in the average tech job.
 
 <picture>
-<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/6-skills-phone.png">
-<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/6-skills-phone-light.png">
-<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/6-skills.png">
-<img src="/articles/career-paths/6-skills-light.png" alt="What job posts started asking for. Left: share of Hacker News &quot;Who is hiring?&quot; posts naming a skill, 2019 to 2026. All four were near 0% until 2023; in 2026 agents are in 11.5% of posts, AI coding tools in 7.9%, evals in 3.1% and MCP in 2.2%. Right: share of job posts asking for AI coding tools today, by role: product engineer 37%, AI engineer 30%, frontend 24%, staff / principal 19%, forward deployed 18%, backend 18%, SRE / platform 18%.">
+<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/9-skills-phone.png">
+<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/9-skills-phone-light.png">
+<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/9-skills.png">
+<img src="/articles/career-paths/9-skills-light.png" alt="Skills named in Hacker News hiring posts in 2026: agents 11.5% and AI coding tools 7.9%, both near 0% until 2023. Product engineer jobs ask for AI coding tools most, at 37%.">
 </picture>
 
 AI coding tools are becoming a base skill. Claude Code, Cursor and Codex rose the fastest of anything I counted: their share of thread posts is twenty times what it was in 2023. My bet is that by the end of 2027 job posts stop listing these tools, the way they stopped listing Git, because everyone will be expected to use them. As with [AI code review](https://archemist.dev/articles/ai-review/), the tools only know the rules you write down.
@@ -152,10 +152,10 @@ AI coding tools are becoming a base skill. Claude Code, Cursor and Codex rose th
 The stack follows what you build on. Python is a must-have in most paths. A screen adds TypeScript and React, a phone adds Swift or Kotlin, and systems work means C++ (67% of its jobs) with Rust rising: in the threads, Rust passed C++ in 2024. The AI paths share one set on top: LLMs, agents, evals and RAG.
 
 <picture>
-<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/7-beyond-code-phone.png">
-<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/7-beyond-code-phone-light.png">
-<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/7-beyond-code.png">
-<img src="/articles/career-paths/7-beyond-code-light.png" alt="Product sense and trade-offs. Share of each role's job descriptions naming the skill, December 2026. Product sense, deciding what to build: product engineer 41%, forward deployed 31%, AI engineer 28%, engineering manager 24%, AI agent engineer 24%, staff / principal 15%, backend 9%, SRE / platform 9%, all tech jobs 14%. Trade-offs, explaining a technical choice: product engineer 25%, forward deployed 35%, AI engineer 23%, engineering manager 34%, AI agent engineer 26%, staff / principal 27%, backend 25%, SRE / platform 20%, all tech jobs 17%.">
+<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/career-paths/10-beyond-code-phone.png">
+<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/career-paths/10-beyond-code-phone-light.png">
+<source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/10-beyond-code.png">
+<img src="/articles/career-paths/10-beyond-code-light.png" alt="Share of job descriptions that name product sense and trade-offs, by role. Product sense is highest for product engineers at 41%, and trade-offs for forward deployed engineers at 35%.">
 </picture>
 
 Product sense means deciding what to build. It is a must-have for product engineers and a level-up for AI engineers and FDE. Trade-offs means explaining why one technical choice is better than another, and FDE, engineering manager and staff jobs name it most.
