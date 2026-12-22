@@ -45,6 +45,8 @@ html {
 	color: var(--text);
 	font-family: var(--font-inter);
 	font-size: 18px;
+	/* One step heavier than regular (Javlon, 2026-12-22: the text looked thin): Inter and the mono at 500. */
+	font-weight: 500;
 	line-height: 1.65;
 	-webkit-text-size-adjust: 100%;
 	/* Light text on charcoal renders heavy on macOS without this. */
@@ -167,7 +169,7 @@ img {
 .prose {
 	font-family: var(--font-serif);
 	font-size: 1.15rem;
-	font-weight: 350;
+	font-weight: 450;
 	line-height: 1.7;
 	color: var(--body);
 }
