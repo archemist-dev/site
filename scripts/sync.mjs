@@ -98,8 +98,24 @@ function syncTopic({ dir, file }) {
 				const lightName = name.replace(/\.png$/, '-light.png');
 				copyImage(lightPath, join(images, lightName));
 				const alt = altLine[1].replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+				// "<name> Phone.png" and "<name> Phone Light.png": a portrait version with large type for narrow screens.
+				// The dark source goes first, so a dark phone takes it; Base.astro rewrites the media for a forced theme.
+				const phonePath = image[1].replace(/\.png$/, ' Phone.png');
+				const phoneLightPath = image[1].replace(/\.png$/, ' Phone Light.png');
+				const phone = [];
+				if (existsSync(join(VAULT, phonePath)) && existsSync(join(VAULT, phoneLightPath))) {
+					const phoneName = name.replace(/\.png$/, '-phone.png');
+					const phoneLightName = name.replace(/\.png$/, '-phone-light.png');
+					copyImage(phonePath, join(images, phoneName));
+					copyImage(phoneLightPath, join(images, phoneLightName));
+					phone.push(
+						`<source data-mode="dark" data-phone media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/articles/${slug}/${phoneName}">`,
+						`<source data-mode="light" data-phone media="(max-width: 640px)" srcset="/articles/${slug}/${phoneLightName}">`,
+					);
+				}
 				out.push(
 					'<picture>',
+					...phone,
 					`<source media="(prefers-color-scheme: dark)" srcset="/articles/${slug}/${name}">`,
 					`<img src="/articles/${slug}/${lightName}" alt="${alt}">`,
 					'</picture>',

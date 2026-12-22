@@ -64,13 +64,23 @@ const jsonLd = article
 			// Theme: "light" | "dark" | system (nothing saved). Runs before paint, so no flash.
 			(() => {
 				const DARK = '(prefers-color-scheme: dark)';
+				const PHONE = '(max-width: 640px)';
 				const apply = (theme) => {
 					const root = document.documentElement;
 					if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
 					else delete root.dataset.theme;
 					// Diagram pairs: <picture> with a dark <source>; forced modes override the device setting.
-					const media = theme === 'dark' ? 'all' : theme === 'light' ? 'not all' : DARK;
-					document.querySelectorAll('picture > source').forEach((source) => (source.media = media));
+					// A phone version (data-phone, with data-mode="dark" or "light") also keeps its width rule.
+					document.querySelectorAll('picture > source').forEach((source) => {
+						const dark = source.dataset.mode !== 'light';
+						const forced = theme === 'light' || theme === 'dark';
+						if (forced && (theme === 'dark') !== dark) {
+							source.media = 'not all';
+							return;
+						}
+						const rules = ['phone' in source.dataset && PHONE, !forced && dark && DARK].filter(Boolean);
+						source.media = rules.join(' and ') || 'all';
+					});
 					document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
 						meta.dataset.media ??= meta.media;
 						meta.media = theme ? (meta.content === '#ffffff') === (theme === 'light') ? 'all' : 'not all' : meta.dataset.media;
