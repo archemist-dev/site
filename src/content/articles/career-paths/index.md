@@ -6,6 +6,7 @@ pillar: "career"
 cover: "./cover.png"
 coverDark: "./cover-dark.png"
 coverAlt: "The job map for 2027, from 200k+ job posts: staff engineer, AI engineer and forward deployed engineer are the roles that grew. A dotted world map shows posted tech pay by region, from $193k in the US to $26k in Latin America."
+linkedin: "https://www.linkedin.com/pulse/3-roles-focus-2027-staff-engineer-ai-forward-deployed-javlon-tulkinov-v0c1f"
 labs: "https://github.com/archemist-dev/labs/tree/main/12-career-paths"
 draft: false
 ---
