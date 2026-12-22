@@ -5,7 +5,7 @@ pubDate: "2026-12-21"
 pillar: "career"
 cover: "./cover.png"
 coverDark: "./cover-dark.png"
-coverAlt: "200k+ job posts analyzed, December 2026. The job map for 2027: the roles that grew, what they pay, by region. US posted pay range: staff engineer $200k to $275k, AI engineer $180k to $254k, forward deployed $170k to $240k. AI architect: 1 in 35 hiring. Under them, a dotted world map with each region marked by its pay in US dollars. Middle of posted pay for all tech jobs: US $193k, UK $146k, Canada $115k, Europe $93k, Singapore $68k, Latin America $26k. Developer survey median, where no job post states pay: Middle East $60k, CIS $26k, Africa $9k. The rest of Asia and Oceania have no figure."
+coverAlt: "200k+ job posts analyzed, December 2026. The job map for 2027: the roles that grew, what they pay, by region. US posted pay range: staff engineer $200k to $275k, AI engineer $180k to $254k, forward deployed $170k to $240k. AI architect: 1 in 35 hiring. Under them, a dotted world map with each region marked by its pay in US dollars. Middle of posted pay for all tech jobs: US $193k, UK $146k, Canada $115k, Europe $93k, Singapore $68k, Latin America $26k. Developer survey median, where too few job posts state pay: Middle East $60k, CIS $26k, Africa $9k, the rest of Asia $20k, Oceania $98k."
 labs: "https://github.com/archemist-dev/labs/tree/main/12-career-paths"
 draft: false
 ---
@@ -52,7 +52,7 @@ The gray lines need the second check most. The threads show backend and SRE or p
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="/articles/career-paths/2-hype.png">
-<img src="/articles/career-paths/2-hype-light.png" alt="The hot titles have almost no jobs. Share of 1,838 companies with at least one opening, 10 job-board systems, December 2026. Where the openings are: staff / principal 25.4% (1 in 4), AI engineer 18.2% (1 in 5), forward deployed engineer 12.5% (1 in 8), SRE / platform 31.9% (1 in 3), engineering manager 21.3% (1 in 5), backend 20.0% (1 in 5), solutions architect 8.1% (1 in 12), software architect 4.2% (1 in 24). The titles called hot: AI agent engineer 6.7% (1 in 15), AI security 1.8% (1 in 54), AI architect 2.9% (1 in 35).">
+<img src="/articles/career-paths/2-hype-light.png" alt="The jobs are under other titles. Share of 1,838 companies with at least one opening, 10 job-board systems, December 2026. Where the openings are: staff / principal 25.4% (1 in 4), AI engineer 18.2% (1 in 5), forward deployed engineer 12.5% (1 in 8), SRE / platform 31.9% (1 in 3), engineering manager 21.3% (1 in 5), backend 20.0% (1 in 5), solutions architect 8.1% (1 in 12), software architect 4.2% (1 in 24). The titles called hot: AI agent engineer 6.7% (1 in 15), AI security 1.8% (1 in 54), AI architect 2.9% (1 in 35).">
 </picture>
 
 For all three hot titles on the chart the work exists, and employers hire for it under an older title.
@@ -64,12 +64,6 @@ Architect work is hired under two older titles. A solutions architect designs ho
 AI security has had 10 to 14 posts a year in the threads since 2024. One report counts a 268% rise in AI security engineer postings, on a base of about 2,400. Red-team roles at AI labs ask for a public record: CVEs, bug bounty reports or published research.
 
 AI agent engineer is the one hot title with real openings, and the work is wider than the title. More than 86,000 US postings in 2025 mention agentic AI (Lightcast), and big employers mostly write the job as "Software Engineer, Agent Platform".
-
-## The trend title to avoid
-
-Prompt engineer is not on the chart. In 2023 it was one of the most talked-about titles in tech, and one AI lab advertised it at up to $335,000. The jobs never followed. In the hiring threads it appeared in 4 posts in eight years, all from one company. Of the 8 openings on the company boards today, 6 are part-time contract jobs at one data-annotation company. Prompting became one skill inside AI engineering.
-
-If you already write software for a living, don't retrain for a title like this. When the next one appears, count how many companies post it before you spend a year on it.
 
 ## The stack moved out of the title
 
@@ -197,6 +191,12 @@ The titles will change again in two years. The work you like doing changes much 
 - AI security: wait until you have a public record. The openings are few and senior.
 
 Before you switch, test the path for three months inside your current job if you can: an LLM feature for AI engineering, a customer integration for FDE, the on-call rotation for SRE.
+
+## The trend title to avoid
+
+Prompt engineer is on none of the charts above. In 2023 it was one of the most talked-about titles in tech, and one AI lab advertised it at up to $335,000. The jobs never followed. In the hiring threads it appeared in 4 posts in eight years, all from one company. Of the 8 openings on the company boards today, 6 are part-time contract jobs at one data-annotation company. Prompting became one skill inside AI engineering.
+
+If you already write software for a living, don't retrain for a title like this. When the next one appears, count how many companies post it before you spend a year on it.
 
 ## Decision
 
